@@ -1,0 +1,61 @@
+CREATE DATABASE IF NOT EXISTS spider_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE spider_db;
+
+DROP TABLE IF EXISTS job_info;
+
+CREATE TABLE job_info (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  search_keyword VARCHAR(100) NOT NULL COMMENT '搜索关键词',
+  category VARCHAR(100) DEFAULT NULL COMMENT '岗位大类',
+  job_id VARCHAR(100) NOT NULL COMMENT 'BOSS岗位ID',
+  job_url VARCHAR(500) DEFAULT NULL COMMENT '岗位详情链接',
+  job_title VARCHAR(255) DEFAULT NULL COMMENT '岗位名称',
+  province VARCHAR(50) DEFAULT NULL COMMENT '省份',
+  city VARCHAR(100) DEFAULT NULL COMMENT '城市',
+  district VARCHAR(100) DEFAULT NULL COMMENT '区县',
+  business_area VARCHAR(255) DEFAULT NULL COMMENT '商圈',
+  job_location VARCHAR(255) DEFAULT NULL COMMENT '列表展示地点',
+  work_address VARCHAR(500) DEFAULT NULL COMMENT '详细工作地址',
+  longitude DECIMAL(11,8) DEFAULT NULL COMMENT '经度',
+  latitude DECIMAL(10,8) DEFAULT NULL COMMENT '纬度',
+  company_name VARCHAR(255) DEFAULT NULL COMMENT '公司展示名称',
+  company_full_name VARCHAR(255) DEFAULT NULL COMMENT '工商登记公司名称',
+  company_industry VARCHAR(255) DEFAULT NULL COMMENT '公司行业',
+  company_finance VARCHAR(100) DEFAULT NULL COMMENT '融资阶段',
+  company_scale VARCHAR(100) DEFAULT NULL COMMENT '公司规模',
+  company_type VARCHAR(255) DEFAULT NULL COMMENT '企业类型',
+  company_status VARCHAR(100) DEFAULT NULL COMMENT '经营状态',
+  legal_representative VARCHAR(100) DEFAULT NULL COMMENT '法定代表人',
+  established_date DATE DEFAULT NULL COMMENT '成立日期',
+  registered_capital VARCHAR(100) DEFAULT NULL COMMENT '注册资金',
+  job_status VARCHAR(50) DEFAULT NULL COMMENT '岗位状态',
+  activity_status VARCHAR(50) DEFAULT NULL COMMENT '招聘者活跃度',
+  activity_recent TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否近期活跃',
+  salary_text VARCHAR(100) DEFAULT NULL COMMENT '原始薪资文本',
+  salary_min DECIMAL(12,2) DEFAULT NULL COMMENT '薪资下限（展示单位）',
+  salary_max DECIMAL(12,2) DEFAULT NULL COMMENT '薪资上限（展示单位）',
+  salary_unit VARCHAR(50) DEFAULT NULL COMMENT '薪资单位',
+  salary_months INT DEFAULT NULL COMMENT '一年发薪月数',
+  salary_min_monthly DECIMAL(14,2) DEFAULT NULL COMMENT '折合月薪下限（元）',
+  salary_max_monthly DECIMAL(14,2) DEFAULT NULL COMMENT '折合月薪上限（元）',
+  salary_min_yearly DECIMAL(16,2) DEFAULT NULL COMMENT '折合年薪下限（元）',
+  salary_max_yearly DECIMAL(16,2) DEFAULT NULL COMMENT '折合年薪上限（元）',
+  job_experience VARCHAR(100) DEFAULT NULL COMMENT '工作经验要求',
+  job_education VARCHAR(100) DEFAULT NULL COMMENT '学历要求',
+  job_keywords TEXT COMMENT '职位关键词',
+  job_welfare TEXT COMMENT '企业福利',
+  job_description MEDIUMTEXT COMMENT '职位描述',
+  recruiter_name VARCHAR(100) DEFAULT NULL COMMENT '招聘者姓名',
+  recruiter_title VARCHAR(255) DEFAULT NULL COMMENT '招聘者职位',
+  recruiter_company VARCHAR(255) DEFAULT NULL COMMENT '招聘者所属公司',
+  raw_data JSON DEFAULT NULL COMMENT '完整原始结构化数据',
+  crawled_at DATETIME NOT NULL COMMENT '抓取时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_job_id (job_id),
+  KEY idx_activity_status (activity_status),
+  KEY idx_company (company_name),
+  KEY idx_crawled_at (crawled_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='BOSS直聘西安前端岗位完整信息';

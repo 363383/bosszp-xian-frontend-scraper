@@ -1,0 +1,18 @@
+# Local runtime and dependencies
+.venv/
+.chrome-profile/
+.mysql/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local secrets and exported data
+.env
+.env.*
+*.xlsx
+*.csv
+*.log
+
+# macOS
+.DS_Store
